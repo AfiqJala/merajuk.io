@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UNTUK AYANG KU, YAYA</title>
+  <style>
+/* Corrected universal selector */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: sans-serif;
+  /* A soft background to complement the card */
+  background-color: #1a1a47;
+}
+
+/* New wrapper to create a viewport and center the slider */
+.card-wrapper {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    /* Jadikan ia konteks tindanan di atas hati */
+    position: relative;
+    z-index: 1;
+}
+
+/* New slider to hold all cards in a flex row */
+.card-slider {
+    display: flex;
+    /* A nice bouncy transition for the slide effect */
+    transition: transform 0.7s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* The main card container */
+.card {
+  background: #ff8f83; /* Using the hex code for pink */
+  /* Use responsive units for padding and radius */
+  padding: 2rem;
+  border-radius: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  /* Add a subtle shadow for depth */
+  box-shadow: 0 4px 12px rgba(110, 6, 6, 0.733);
+  /* Control the size for different screens */
+  max-width: 400px;
+  width: 90%;
+  /* Prevent cards from shrinking */
+  flex-shrink: 0;
+  margin: 0 4vw; /* Add space between cards */
+}
+.card h1 {
+  margin: 0 0 1rem 0; /* Space below the heading */
+  color: #c2185b; /* A darker pink for better contrast */
+  font-size: 1.75rem;
+}
+
+/* Ensure the image is responsive and doesn't distort */
+.card img {
+  width: 100%;
+  height: auto; /* Maintain aspect ratio */
+  border-radius: 1rem;
+}
+
+/* Arrow styling */
+.card i {
+    cursor: pointer;
+    font-size: 1.5rem;
+    color: #c2185b;
+    transition: transform 0.2s ease-in-out;
+    padding: 0.5rem; /* Add some padding to make it easier to click */
+}
+
+.card-navigation {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 1rem;
+}
+.card i:hover {
+    transform: scale(1.2);
+}
+
+/* Gaya untuk skrin zoom-in terakhir */
+.final-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(253, 242, 248, 0.95); /* Latar belakang separa lutsinar yang sepadan dengan tema */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; /* Pastikan ia berada di lapisan paling atas */
+    
+    /* Keadaan awal untuk animasi */
+    opacity: 0;
+    transform: scale(0.5);
+    pointer-events: none; /* Tidak boleh diklik apabila tersembunyi */
+    transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
+}
+
+.final-overlay.show {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto; /* Boleh diklik apabila dipaparkan */
+}
+
+.final-content a {
+    position: relative; /* Untuk meletakkan kapsyen */
+    display: block;
+}
+
+.final-content img {
+    max-width: 90vw;
+    max-height: 80vh;
+    border-radius: 1rem;
+    box-shadow: 0 10px 30px rgba(110, 6, 6, 0.733);
+}
+
+.caption {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #c2185b;
+    font-size: 2rem;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+}
+
+/* Gaya untuk hati di latar belakang */
+.heart {
+    position: fixed;
+    bottom: -10vh; /* Mula dari bawah skrin */
+    font-size: 1.5rem;
+    animation-name: float-up;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    pointer-events: none;
+    z-index: 0; /* Di belakang kad tapi di atas latar belakang badan */
+    color: rgba(255, 143, 131, 0.2); /* Warna pudar yang sepadan dengan tema */
+}
+
+@keyframes float-up {
+    to {
+        /* Bergerak ke atas dan berputar sedikit */
+        transform: translateY(-120vh) rotate(60deg);
+    }
+}
+  </style>
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="card-wrapper">
+        <div class="card-slider">
+            <div id="part1" class="card">
+                <h1>Untuk AYANG KU, YAYA</h1>
+                <img src="tunjuk.jpg">
+                <div class="card-navigation">
+                    <span></span> <!-- Empty span to align the arrow to the right -->
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </div>
+            <div id="part2" class="card">
+                <h1>Sudahlah Merajuk Tu</h1>
+                <img src="sideeyejpg.jpg">
+                <div class="card-navigation">
+                    <i class="fas fa-arrow-left"></i>
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </div>
+            <div id="part3" class="card">
+                <h1>Saya Tak Kuat Tau</h1>
+                <img src="sad.jpg">
+                <div class="card-navigation">
+                    <i class="fas fa-arrow-left"></i>
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </div>
+            <div id="part4" class="card">
+                <h1>Nanti Saya Stress Tau</h1>
+                <img src="sakithati.jpg">
+                <div class="card-navigation">
+                    <i class="fas fa-arrow-left"></i>
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </div>
+            <div id="part5" class="card">
+                <h1>So Sudahlah Merajuk Yu</h1>
+                <img src="stress.jpg">
+                <div class="card-navigation">
+                    <i class="fas fa-arrow-left"></i>
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </div>
+            <div id="part6" class="card">
+                <h1>CAYANG YAYA</h1>
+                <img src="love.jpg">
+                <div class="card-navigation">
+                    <i class="fas fa-arrow-left"></i>
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay skrin penuh terakhir -->
+    <div id="final-overlay" class="final-overlay">
+        <div class="final-content">
+            <a href="https://wa.me/601128123833?text=Ayang+Saya+Nda+Merajuk+Sudah ">
+                <img src="hey.jpg">
+                <div class="caption">Tekan</div>
+            </a>
+        </div>
+    </div>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+          // --- Animasi Hati di Latar Belakang ---
+          const createHearts = () => {
+              const container = document.body;
+              const heartEmojis = ['❤️', '🧡', '💛', '💚', '💙', '💜', '💖', '💗', '💓', '💞', '💕'];
+              const heartCount = 30; // Bilangan hati untuk dijana
+
+              for (let i = 0; i < heartCount; i++) {
+                  const heart = document.createElement('div');
+                  heart.classList.add('heart');
+                  heart.innerText = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                  
+                  heart.style.left = `${Math.random() * 100}vw`;
+                  heart.style.animationDuration = `${Math.random() * 8 + 7}s`; // Durasi antara 7s dan 15s
+                  // Guna delay negatif supaya animasi bermula serta-merta pada kedudukan rawak dalam kitarannya
+                  heart.style.animationDelay = `-${Math.random() * 10}s`; 
+                  heart.style.fontSize = `${Math.random() * 1.5 + 1}rem`; // Saiz antara 1rem dan 2.5rem
+                  
+                  container.appendChild(heart);
+              }
+          };
+          createHearts(); // Panggil fungsi untuk mencipta hati
+
+          const slider = document.querySelector('.card-slider');
+          const sliderWrapper = document.querySelector('.card-wrapper');
+
+          slider.addEventListener('click', (event) => {
+              const currentCard = event.target.closest('.card');
+              if (!currentCard) return; // Exit if click is not inside a card
+
+              // --- Get current transform value (helper) ---
+              const getCurrentTranslateX = () => {
+                  const currentTransform = window.getComputedStyle(slider).transform;
+                  if (currentTransform !== 'none') {
+                      const matrixValues = currentTransform.match(/matrix.*\((.+)\)/)[1].split(', ');
+                      return parseFloat(matrixValues[4]);
+                  }
+                  return 0;
+              };
+
+              // --- Animate slide (helper) ---
+              const animateSlide = (targetCard) => {
+                  if (!targetCard) return;
+
+                  const currentTranslateX = getCurrentTranslateX();
+
+                  // 1. Apply the zoom-in effect
+                  slider.style.transition = 'transform 0.3s ease-out';
+                  slider.style.transform = `translateX(${currentTranslateX}px) scale(1.1)`;
+
+                  // 2. After zoom-in, perform the slide and zoom-out
+                  setTimeout(() => {
+                      // Restore the bouncy transition for the main slide
+                      slider.style.transition = 'transform 0.7s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+
+                      // Calculate the new position to center the target card
+                      const targetCardPosition = targetCard.offsetLeft + (targetCard.offsetWidth / 2);
+                      const wrapperCenter = sliderWrapper.offsetWidth / 2;
+                      const newTranslateX = wrapperCenter - targetCardPosition;
+
+                      // Apply the slide and zoom-out transform
+                      slider.style.transform = `translateX(${newTranslateX}px) scale(1)`;
+                  }, 300); // This delay should match the zoom-in transition duration
+              };
+
+              // --- Handle Right Arrow Click ---
+              if (event.target.matches('.fa-arrow-right')) {
+                  // Jika ini kad terakhir (part6), tunjukkan skrin akhir
+                  if (currentCard.id === 'part6') {
+                      const finalOverlay = document.getElementById('final-overlay');
+                      if (finalOverlay) {
+                          finalOverlay.classList.add('show');
+                      }
+                  } else {
+                      const nextCard = currentCard.nextElementSibling;
+                      animateSlide(nextCard);
+                  }
+              }
+              // --- Handle Left Arrow Click ---
+              else if (event.target.matches('.fa-arrow-left')) {
+                  const prevCard = currentCard.previousElementSibling;
+                  animateSlide(prevCard);
+              }
+          });
+      });
+    </script>
+</body>
+</html>
